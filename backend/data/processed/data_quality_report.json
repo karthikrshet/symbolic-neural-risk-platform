@@ -1,0 +1,147 @@
+{
+  "dataset_name": "Chicago Public Safety & Environmental Risk Dataset",
+  "total_records_processed": 4954,
+  "train_records": 3467,
+  "val_records": 743,
+  "test_records": 744,
+  "features_count": 10,
+  "feature_names": [
+    "crime_density_score",
+    "violent_crime_ratio",
+    "lighting_level",
+    "emergency_response_time_min",
+    "community_incident_score",
+    "police_presence_score",
+    "commercial_density_score",
+    "hour_of_day",
+    "is_weekend",
+    "location_vulnerability_score"
+  ],
+  "target_distribution": {
+    "MEDIUM": 3143,
+    "HIGH": 1161,
+    "LOW": 619,
+    "CRITICAL": 31
+  },
+  "missing_values": {
+    "crime_density_score": 0,
+    "violent_crime_ratio": 0,
+    "lighting_level": 0,
+    "emergency_response_time_min": 0,
+    "community_incident_score": 0,
+    "police_presence_score": 0,
+    "commercial_density_score": 0,
+    "hour_of_day": 0,
+    "is_weekend": 0,
+    "location_vulnerability_score": 0
+  },
+  "feature_statistics": {
+    "crime_density_score": {
+      "count": 4954.0,
+      "mean": 40.223772708922084,
+      "std": 17.601294788537697,
+      "min": 0.0,
+      "25%": 26.42,
+      "50%": 37.74,
+      "75%": 50.94,
+      "max": 100.0
+    },
+    "violent_crime_ratio": {
+      "count": 4954.0,
+      "mean": 0.3422780571913464,
+      "std": 0.1455845562186529,
+      "min": 0.0,
+      "25%": 0.23076923076923078,
+      "50%": 0.35294117647058826,
+      "75%": 0.43478260869565216,
+      "max": 1.0
+    },
+    "lighting_level": {
+      "count": 4954.0,
+      "mean": 0.6493877674606379,
+      "std": 0.29731976357582046,
+      "min": 0.112,
+      "25%": 0.31825000000000003,
+      "50%": 0.874,
+      "75%": 0.911,
+      "max": 0.976
+    },
+    "emergency_response_time_min": {
+      "count": 4954.0,
+      "mean": 8.926624949535729,
+      "std": 1.1169199747489447,
+      "min": 6.6,
+      "25%": 8.1,
+      "50%": 8.7,
+      "75%": 9.6,
+      "max": 13.3
+    },
+    "community_incident_score": {
+      "count": 4954.0,
+      "mean": 38.42979410577311,
+      "std": 12.207238226979175,
+      "min": 5.0,
+      "25%": 31.1,
+      "50%": 38.1,
+      "75%": 45.5,
+      "max": 75.0
+    },
+    "police_presence_score": {
+      "count": 4954.0,
+      "mean": 14.460764502397526,
+      "std": 8.989778774957408,
+      "min": 5.0,
+      "25%": 5.88235294117647,
+      "50%": 12.5,
+      "75%": 21.052631578947366,
+      "max": 50.0
+    },
+    "commercial_density_score": {
+      "count": 4954.0,
+      "mean": 33.15553088413403,
+      "std": 19.80892428720111,
+      "min": 7.5,
+      "25%": 25.0,
+      "50%": 25.0,
+      "75%": 45.0,
+      "max": 75.0
+    },
+    "hour_of_day": {
+      "count": 4954.0,
+      "mean": 12.798950343157045,
+      "std": 6.752103777290326,
+      "min": 0.0,
+      "25%": 8.0,
+      "50%": 14.0,
+      "75%": 18.0,
+      "max": 23.0
+    },
+    "is_weekend": {
+      "count": 4954.0,
+      "mean": 0.4836495761001211,
+      "std": 0.4997830370506622,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "location_vulnerability_score": {
+      "count": 4954.0,
+      "mean": 0.4544711344368187,
+      "std": 0.14419129478462478,
+      "min": 0.05,
+      "25%": 0.35,
+      "50%": 0.45,
+      "75%": 0.55,
+      "max": 0.95
+    }
+  },
+  "data_leakage_checks": {
+    "train_test_overlap_records": 0,
+    "scaler_fit_scope": "Train set only (strict prevention of leakage)",
+    "stratified_splits": true,
+    "random_seed": 42
+  },
+  "created_at": "2026-10-05T19:06:54.643632Z"
+}
