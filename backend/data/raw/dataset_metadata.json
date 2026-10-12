@@ -1,0 +1,11 @@
+{
+  "dataset_name": "City of Chicago Historical Crime & Safety Incidents",
+  "source_url": "https://data.cityofchicago.org/resource/ijzp-q8t2.json",
+  "license": "City of Chicago Open Data Portal Terms of Use (Public Domain Dedication)",
+  "download_timestamp": "2026-10-05T19:05:32.790329Z",
+  "raw_record_count": 4967,
+  "dropped_missing_count": 33,
+  "sha256_checksum": "c7580125df3d066989955f3582c49854b64a909724efc9f9283c4662c6e9d125",
+  "raw_file": "D:\\Symbolic-Neural Framework\\backend\\data\\raw\\chicago_crime_raw.json",
+  "version": "1.0.0"
+}
