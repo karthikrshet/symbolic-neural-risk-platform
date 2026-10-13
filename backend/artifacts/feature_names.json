@@ -1,0 +1,12 @@
+[
+  "crime_density_score",
+  "violent_crime_ratio",
+  "lighting_level",
+  "emergency_response_time_min",
+  "community_incident_score",
+  "police_presence_score",
+  "commercial_density_score",
+  "hour_of_day",
+  "is_weekend",
+  "location_vulnerability_score"
+]
