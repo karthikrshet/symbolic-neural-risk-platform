@@ -1,0 +1,71 @@
+{
+  "model_name": "Conventional Neural Baseline (MLP 16)",
+  "accuracy": 0.9879,
+  "precision_macro": 0.9901,
+  "recall_macro": 0.8041,
+  "f1_macro": 0.8408,
+  "precision_weighted": 0.9881,
+  "recall_weighted": 0.9879,
+  "f1_weighted": 0.9867,
+  "average_confidence": 0.9778,
+  "per_class": {
+    "LOW": {
+      "precision": 1.0,
+      "recall": 0.9785,
+      "f1_score": 0.9891,
+      "support": 93
+    },
+    "MEDIUM": {
+      "precision": 0.9936,
+      "recall": 0.9936,
+      "f1_score": 0.9936,
+      "support": 472
+    },
+    "HIGH": {
+      "precision": 0.9667,
+      "recall": 0.9943,
+      "f1_score": 0.9803,
+      "support": 175
+    },
+    "CRITICAL": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1_score": 0.4,
+      "support": 4
+    }
+  },
+  "confusion_matrix": [
+    [
+      91,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      469,
+      3,
+      0
+    ],
+    [
+      0,
+      1,
+      174,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      1
+    ]
+  ],
+  "classes": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "test_sample_size": 744,
+  "evaluated_at": "2026-10-05T19:07:37.373341Z"
+}
