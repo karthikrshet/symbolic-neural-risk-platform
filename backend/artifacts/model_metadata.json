@@ -1,0 +1,38 @@
+{
+  "model_name": "TabularRiskMLP",
+  "version": "1.0.0",
+  "architecture": {
+    "type": "Multi-Layer Perceptron (Tabular MLP)",
+    "hidden_layers": [
+      64,
+      32
+    ],
+    "activation": "ReLU",
+    "solver": "Adam",
+    "loss": "Cross-Entropy"
+  },
+  "features": [
+    "crime_density_score",
+    "violent_crime_ratio",
+    "lighting_level",
+    "emergency_response_time_min",
+    "community_incident_score",
+    "police_presence_score",
+    "commercial_density_score",
+    "hour_of_day",
+    "is_weekend",
+    "location_vulnerability_score"
+  ],
+  "classes": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "artifacts": {
+    "model_file": "neural_mlp_model.pkl",
+    "baseline_file": "baseline_neural_model.pkl",
+    "scaler_file": "scaler.pkl"
+  },
+  "created_at": "2026-10-05T19:07:37.479532Z"
+}

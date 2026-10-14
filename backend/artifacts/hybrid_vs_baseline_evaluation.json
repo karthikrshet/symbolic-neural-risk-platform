@@ -1,0 +1,119 @@
+{
+  "evaluation_name": "Comparative Assessment: Conventional Neural Baseline vs Hybrid Symbolic-Neural System",
+  "sample_size": 744,
+  "classes": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "neural_baseline": {
+    "model_name": "Conventional Neural Baseline (Shallow MLP)",
+    "accuracy": 0.9879,
+    "precision_macro": 0.9901,
+    "recall_macro": 0.8041,
+    "f1_macro": 0.8408,
+    "precision_weighted": 0.9881,
+    "recall_weighted": 0.9879,
+    "f1_weighted": 0.9867,
+    "average_confidence": 0.9778,
+    "confusion_matrix": [
+      [
+        91,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        469,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        174,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        1
+      ]
+    ]
+  },
+  "hybrid_system": {
+    "model_name": "Hybrid Symbolic-Neural Decision Support System",
+    "accuracy": 0.8642,
+    "precision_macro": 0.6881,
+    "recall_macro": 0.8372,
+    "f1_macro": 0.6882,
+    "precision_weighted": 0.9221,
+    "recall_weighted": 0.8642,
+    "f1_weighted": 0.89,
+    "average_confidence": 0.9594,
+    "per_class": {
+      "LOW": {
+        "precision": 0.9468,
+        "recall": 0.957,
+        "f1_score": 0.9519,
+        "support": 93
+      },
+      "MEDIUM": {
+        "precision": 0.9836,
+        "recall": 0.8877,
+        "f1_score": 0.9332,
+        "support": 472
+      },
+      "HIGH": {
+        "precision": 0.763,
+        "recall": 0.7543,
+        "f1_score": 0.7586,
+        "support": 175
+      },
+      "CRITICAL": {
+        "precision": 0.0588,
+        "recall": 0.75,
+        "f1_score": 0.1091,
+        "support": 4
+      }
+    },
+    "confusion_matrix": [
+      [
+        89,
+        4,
+        0,
+        0
+      ],
+      [
+        5,
+        419,
+        40,
+        8
+      ],
+      [
+        0,
+        3,
+        132,
+        40
+      ],
+      [
+        0,
+        0,
+        1,
+        3
+      ]
+    ]
+  },
+  "hybrid_specific_metrics": {
+    "rule_consistency_rate": 0.297,
+    "validation_conflict_rate": 0.1048,
+    "decision_agreement_rate": 0.8616,
+    "explanation_coverage": 1.0,
+    "total_conflicts_resolved": 78,
+    "total_consensus_decisions": 139
+  },
+  "evaluated_at": "2026-10-05T19:58:49.427209Z"
+}
