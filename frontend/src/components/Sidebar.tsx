@@ -122,7 +122,7 @@ export function Sidebar({ onTriggerEmergency }: SidebarProps) {
             className="w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs py-3 px-3 rounded-lg flex items-center justify-center gap-2 shadow-xs transition-colors"
           >
             <AlertTriangle className="w-4 h-4 text-red-600" />
-            <span>Emergency SOS Beacon</span>
+            <span>Emergency numbers</span>
           </button>
         </div>
       </div>

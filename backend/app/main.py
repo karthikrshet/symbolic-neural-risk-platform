@@ -7,6 +7,7 @@ configures CORS and error handling, and mounts all versioned API routes.
 import os
 import json
 import logging
+import secrets
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
@@ -51,14 +52,17 @@ def init_db_and_seed():
         admin_email = settings.ADMIN_EMAIL
         admin_user = user_repo.get_by_email(admin_email)
         if not admin_user:
+            password = settings.ADMIN_PASSWORD or secrets.token_urlsafe(16)
             logger.info(f"Creating initial system administrator account ({admin_email})...")
+            if not settings.ADMIN_PASSWORD:
+                print(f"\nAdministrator: {admin_email}\nPassword:      {password}\nIt is shown once. Set ADMIN_PASSWORD to choose your own.\n")
             admin_user = user_repo.create_user(
                 email=admin_email,
-                password=settings.ADMIN_PASSWORD,
+                password=password,
                 full_name="System Administrator",
                 role_name="ADMIN",
-                emergency_contact_name="Central Dispatch Control",
-                emergency_contact_phone="+1-312-555-0199"
+                emergency_contact_name=None,
+                emergency_contact_phone=None
             )
 
         # 3. Seed Default Safety Rules

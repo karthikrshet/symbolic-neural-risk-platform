@@ -316,7 +316,7 @@ export default function LandingPage() {
                 </div>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-600 font-medium">Test Set Accuracy:</span>
+                    <span className="text-slate-600 font-medium">Agreement with the formula:</span>
                     <span className="font-mono font-bold text-slate-900">98.79%</span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
@@ -333,7 +333,7 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <p className="text-[11px] text-slate-500 leading-relaxed pt-2 border-t border-slate-200">
-                  Optimizes purely for statistical fit, leaving safety-critical false negatives unaddressed.
+                  The labels are calculated from the same features, so a high number only means that the network found the formula.
                 </p>
               </div>
 
@@ -345,12 +345,12 @@ export default function LandingPage() {
                 </div>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-700 font-medium">Test Set Accuracy:</span>
+                    <span className="text-slate-700 font-medium">Agreement with the formula:</span>
                     <span className="font-mono font-bold text-blue-700">86.42%*</span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-slate-700 font-medium">F1 Score (Weighted):</span>
-                    <span className="font-mono font-bold text-blue-700">87.21%</span>
+                    <span className="font-mono font-bold text-blue-700">89.00%</span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-slate-700 font-medium">Explainability:</span>
@@ -362,18 +362,18 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <p className="text-[11px] text-blue-900 leading-relaxed pt-2 border-t border-blue-200 font-medium">
-                  *Deliberate conservative safety bias: nominal accuracy is traded to eliminate catastrophic false negatives.
+                  *Rules raise some results on purpose. No data shows that this prevents harm.
                 </p>
               </div>
 
               {/* Hybrid Benefits Summary */}
               <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 flex flex-col justify-between">
                 <div>
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-slate-800 mb-2">Why Nominal Accuracy Differs</h4>
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-slate-800 mb-2">What these numbers do not show</h4>
                   <ul className="text-xs text-slate-600 space-y-2">
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>78 borderline cases upgraded to HIGH/CRITICAL by symbolic constraints.</span>
+                      <span>78 of 744 results were raised by a rule. Nobody checked if that was right.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
@@ -425,7 +425,7 @@ export default function LandingPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span className="text-slate-700 font-medium">Integrated SOS emergency beacon with audit logging</span>
+                    <span className="text-slate-700 font-medium">Emergency numbers one tap away. The app does not contact anybody by itself</span>
                   </div>
                 </div>
 

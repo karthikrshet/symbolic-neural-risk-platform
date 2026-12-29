@@ -11,8 +11,8 @@ from sqlalchemy.orm import Session
 from ...core.database import get_db
 from ...repositories.user_repository import UserRepository
 from ...repositories.audit_repository import AuditRepository
-from ...models.entities import EmergencyEvent
-from ...schemas.schemas import UserResponse, EmergencyEventCreate, EmergencyEventResponse
+from ...models.entities import EmergencyEvent, User
+from ...schemas.schemas import UserResponse, RoleChange, EmergencyEventCreate, EmergencyEventResponse
 from ..deps import get_current_user, require_role
 
 router = APIRouter(tags=["Users & Emergency"])
@@ -38,6 +38,27 @@ def list_users(
         }
         for u in users
     ]
+
+@router.put("/users/{user_id}/role", response_model=UserResponse)
+def change_role(
+    user_id: str,
+    change: RoleChange,
+    db: Session = Depends(get_db),
+    admin_user = Depends(require_role("ADMIN"))
+):
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail="There is no such user.")
+    user.role = UserRepository(db).get_role_by_name(change.role)
+    db.commit()
+    AuditRepository(db).log(
+        action="ROLE_CHANGED", resource_type="USER", user_id=admin_user.id, resource_id=user.id, details={"role": change.role}
+    )
+    return {
+        "id": user.id, "email": user.email, "full_name": user.full_name, "role": user.role.name, "is_active": user.is_active,
+        "emergency_contact_name": user.emergency_contact_name, "emergency_contact_phone": user.emergency_contact_phone,
+        "created_at": user.created_at
+    }
 
 @router.get("/audit-logs")
 def list_audit_logs(

@@ -28,7 +28,7 @@ def register(user_data: UserRegister, db: Session = Depends(get_db)):
         email=user_data.email,
         password=user_data.password,
         full_name=user_data.full_name,
-        role_name=user_data.role or "USER",
+        role_name="USER",  # an administrator gives more rights later
         emergency_contact_name=user_data.emergency_contact_name,
         emergency_contact_phone=user_data.emergency_contact_phone
     )

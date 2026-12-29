@@ -65,9 +65,9 @@ export default function SettingsPage() {
             </div>
 
             <div className="pt-2 border-t border-slate-100">
-              <h4 className="font-bold text-sm text-slate-900 mb-1">Emergency SOS Contact Protocol</h4>
+              <h4 className="font-bold text-sm text-slate-900 mb-1">Emergency contact</h4>
               <p className="text-xs text-slate-500 mb-4">
-                These details are displayed immediately when an Emergency SOS Beacon is triggered.
+                Shown as a call button under “Emergency numbers”. The app never contacts this person by itself.
               </p>
 
               <div className="space-y-3">

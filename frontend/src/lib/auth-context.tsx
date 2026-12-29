@@ -9,7 +9,7 @@ interface AuthContextType {
   token: string | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<User>;
-  register: (data: { email: string; password: string; full_name: string; role?: UserRole }) => Promise<User>;
+  register: (data: { email: string; password: string; full_name: string }) => Promise<User>;
   logout: () => void;
   refreshUser: () => Promise<void>;
 }
@@ -60,7 +60,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     email: string;
     password: string;
     full_name: string;
-    role?: UserRole;
   }): Promise<User> => {
     const res = await apiClient<AuthResponse>('/auth/register', {
       method: 'POST',

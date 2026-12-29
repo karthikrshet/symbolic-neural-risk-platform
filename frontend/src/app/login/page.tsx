@@ -30,11 +30,6 @@ export default function LoginPage() {
     }
   };
 
-  const handleFillDemoAdmin = () => {
-    setEmail('admin@symbolic-ai.org');
-    setPassword('AdminPassword123!');
-  };
-
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
       <div className="max-w-md w-full bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
@@ -102,22 +97,6 @@ export default function LoginPage() {
               )}
             </button>
           </form>
-
-          {/* Seed Credentials Helper */}
-          <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600 space-y-1.5">
-            <div className="flex items-center justify-between font-semibold text-slate-800">
-              <span>Seeded Administrator Account:</span>
-              <button
-                type="button"
-                onClick={handleFillDemoAdmin}
-                className="text-blue-600 hover:underline font-bold text-[11px]"
-              >
-                Autofill
-              </button>
-            </div>
-            <p className="font-mono text-[11px] text-slate-500">admin@symbolic-ai.org / AdminPassword123!</p>
-          </div>
-
           <div className="text-center text-xs text-slate-500 pt-2 border-t border-slate-100">
             Don&apos;t have an account?{' '}
             <Link href="/register" className="font-bold text-blue-600 hover:underline">
