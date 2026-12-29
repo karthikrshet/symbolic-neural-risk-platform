@@ -14,7 +14,6 @@ export default function RegisterPage() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState<UserRole>('USER');
   const [emergencyName, setEmergencyName] = useState('');
   const [emergencyPhone, setEmergencyPhone] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +28,6 @@ export default function RegisterPage() {
         full_name: fullName,
         email,
         password,
-        role,
       });
       router.push('/dashboard');
     } catch (err: any) {
@@ -107,18 +105,6 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Role Permission Level</label>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value as UserRole)}
-                className="w-full bg-slate-50 border border-slate-300 focus:border-blue-600 focus:bg-white text-sm rounded-lg px-3 py-2 outline-hidden text-slate-900"
-              >
-                <option value="USER">User (Standard Risk Assessment)</option>
-                <option value="ANALYST">Analyst (Auditing & Evaluations)</option>
-                <option value="ADMIN">Admin (Rule & Model Management)</option>
-              </select>
-            </div>
 
             <button
               type="submit"

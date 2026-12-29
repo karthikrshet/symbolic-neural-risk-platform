@@ -2,7 +2,7 @@
 Pydantic v2 Schemas for Request Validation and Structured API Responses.
 """
 
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Literal, Optional
 from datetime import datetime
 from pydantic import BaseModel, Field, EmailStr
 
@@ -11,9 +11,11 @@ class UserRegister(BaseModel):
     email: EmailStr
     password: str = Field(..., min_length=6)
     full_name: str = Field(..., min_length=2)
-    role: Optional[str] = "USER" # 'USER', 'ANALYST', 'ADMIN'
     emergency_contact_name: Optional[str] = None
     emergency_contact_phone: Optional[str] = None
+
+class RoleChange(BaseModel):
+    role: Literal["USER", "ANALYST", "ADMIN"]
 
 class UserLogin(BaseModel):
     email: EmailStr
@@ -267,4 +269,4 @@ class EmergencyEventResponse(BaseModel):
     created_at: datetime
     emergency_contact_name: Optional[str]
     emergency_contact_phone: Optional[str]
-    delivery_confirmation: str = "Incident logged to secure audit ledger; client browser dispatched emergency dialog."
+    delivery_confirmation: str = "Saved in the log. Nobody was contacted: call the emergency number of your country."

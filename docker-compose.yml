@@ -29,8 +29,8 @@ services:
     environment:
       - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres_secure_password_123}@postgres:5432/${POSTGRES_DB:-symbolic_risk_db}
       - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@symbolic-ai.org}
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-AdminPassword123!}
-      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-docker-compose-production-secure-32-byte-hex-key}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:?set JWT_SECRET_KEY in .env}
       - OSRM_ROUTING_URL=${OSRM_ROUTING_URL:-https://router.project-osrm.org}
       - CORS_ORIGINS=["http://localhost:3000","http://127.0.0.1:3000","http://localhost:8000"]
     ports:

@@ -2,6 +2,8 @@
 Integration Tests for FastAPI API v1 Endpoints.
 """
 
+import os
+
 import pytest
 from fastapi.testclient import TestClient
 from app.main import app, init_db_and_seed
@@ -21,7 +23,7 @@ def test_health_check(client):
 def test_admin_login(client):
     login_payload = {
         "email": "admin@symbolic-ai.org",
-        "password": "AdminPassword123!"
+        "password": os.environ["ADMIN_PASSWORD"]
     }
     response = client.post("/api/v1/auth/login", json=login_payload)
     assert response.status_code == 200
@@ -34,7 +36,7 @@ def test_user_registration_and_login(client):
         "email": "testuser_qa@symbolic-ai.org",
         "password": "PasswordQA123!",
         "full_name": "QA Test Analyst",
-        "role": "ANALYST"
+        "role": "ADMIN"
     }
     response = client.post("/api/v1/auth/register", json=reg_payload)
     # 201 Created or 400 if already exists from repeated run
@@ -42,6 +44,7 @@ def test_user_registration_and_login(client):
         data = response.json()
         assert "access_token" in data
         assert data["user"]["email"] == "testuser_qa@symbolic-ai.org"
+        assert data["user"]["role"] == "USER", "nobody may choose their own role"
     else:
         assert response.status_code == 400
 
@@ -94,3 +97,19 @@ def test_get_dashboard_overview(client):
     data = response.json()
     assert "total_assessments" in data
     assert data["total_assessments"] >= 1
+
+def test_only_an_administrator_gives_rights(client):
+    def login(email, password):
+        token = client.post("/api/v1/auth/login", json={"email": email, "password": password}).json()["access_token"]
+        return {"Authorization": f"Bearer {token}"}
+
+    account = {"email": "rights@example.com", "password": "PasswordQA123!", "full_name": "Asha", "role": "ADMIN"}
+    user = client.post("/api/v1/auth/register", json=account).json()["user"]
+    assert user["role"] == "USER"
+    path = f"/api/v1/users/{user['id']}/role"
+
+    me = login(account["email"], account["password"])
+    assert client.put(path, json={"role": "ADMIN"}, headers=me).status_code == 403
+    admin = login("admin@symbolic-ai.org", os.environ["ADMIN_PASSWORD"])
+    assert client.put(path, json={"role": "KING"}, headers=admin).status_code == 422
+    assert client.put(path, json={"role": "ANALYST"}, headers=admin).json()["role"] == "ANALYST"

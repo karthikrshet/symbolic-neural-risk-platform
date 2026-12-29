@@ -11,7 +11,7 @@
 The framework enforces role-based access control at the API level via FastAPI dependency injection:
 - **`ADMIN`**: Full permissions to create/update rules, trigger live evaluations, inspect all user accounts, and review audit logs.
 - **`ANALYST`**: Permissions to run comparative evaluations, review decision traces across all users, and test symbolic rules.
-- **`USER`**: Restricted to creating personal risk assessments, calculating safe routes, viewing personal decision traces, and triggering emergency beacons.
+- **`USER`**: Restricted to creating personal risk assessments, calculating safe routes, viewing personal decision traces.
 
 ---
 
@@ -28,7 +28,7 @@ The framework enforces role-based access control at the API level via FastAPI de
 ---
 
 ## 5. Audit Logging & Non-Repudiation
-- Every major action (User registration, login, risk prediction execution, rule creation/modification, emergency beacon trigger) is automatically recorded in the immutable `audit_logs` table with timestamp, user ID, IP address, and payload parameters.
+- Every major action (User registration, login, risk prediction execution, rule creation/modification) is automatically recorded in the immutable `audit_logs` table with timestamp, user ID, IP address, and payload parameters.
 
 ---
 

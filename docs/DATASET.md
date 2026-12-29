@@ -41,11 +41,9 @@ No records were fabricated, simulated, or artificially generated.
 ---
 
 ## 4. Target Variable: `risk_category`
-Four discrete risk classes derived from empirical confluence of violence, lighting, spatial vulnerability, and historical clearance:
-- `LOW`: Daylight, active commercial density, low violent crime ratio, rapid response times.
-- `MEDIUM`: Moderate residential/commercial density, standard urban ambient risk.
-- `HIGH`: Elevated crime density or late night in isolated corridors with lower police deterrence.
-- `CRITICAL`: Severe confluence of violent crime presence, late night hours, isolated structure (e.g. unlit alley), prolonged emergency response times.
+**This is not an observation.** It is calculated from five of the features above, with weights that were chosen for this project (`assign_risk_class` in `backend/ml_pipeline/preprocess.py`). A model that predicts it finds the formula again. `lighting_level` and `emergency_response_time_min` are estimates from the hour and the kind of place, and not measurements.
+
+For a target that really happened, see `backend/ml_pipeline/real_outcome.py` and [Evaluation](EVALUATION.md).
 
 ### Class Distribution:
 - **MEDIUM**: 3,143 (63.4%)
@@ -60,7 +58,7 @@ Four discrete risk classes derived from empirical confluence of violence, lighti
   - **Train**: 3,467 records
   - **Validation**: 743 records
   - **Held-out Test**: 744 records
-- **Data Leakage Prevention**:
+- **What the split does and does not prevent**: it keeps rows apart. It does not help against labels that are calculated from the features.
   - `StandardScaler` was fit strictly on the Train set.
   - Zero row overlap across splits.
   - Split files saved to `backend/data/processed/`.

@@ -33,7 +33,7 @@ export function Navbar({ title = 'System Overview', subtitle, onTriggerEmergency
           className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold py-1.5 px-3 rounded-md flex items-center gap-1.5 shadow-xs transition-colors"
         >
           <AlertCircle className="w-3.5 h-3.5" />
-          <span>SOS Beacon</span>
+          <span>Emergency numbers</span>
         </button>
 
         {/* User Identity Chip */}

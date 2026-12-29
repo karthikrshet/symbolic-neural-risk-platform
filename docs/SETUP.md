@@ -85,13 +85,13 @@ The system manages credentials and keys via `.env` (configured from `.env.exampl
 | `POSTGRES_DB` | Relational database name | `symbolic_risk_db` |
 | `DATABASE_URL` | Complete DB connection string | `postgresql://postgres:postgres_secure_password_123@localhost:5432/symbolic_risk_db` |
 | `ADMIN_EMAIL` | Default administrator account email | `admin@symbolic-ai.org` |
-| `ADMIN_PASSWORD` | Default administrator account password | `AdminPassword123!` |
+| `ADMIN_PASSWORD` | Administrator password. Without it, a random one is printed at the first start | |
 | `JWT_SECRET_KEY` | HMAC-SHA256 signature secret | Secure 32+ byte string |
 
 ### Default Seeded Credentials
 The database automatically seeds an initial system administrator on first startup using the values from `.env`:
 - **Email**: `admin@symbolic-ai.org` (or `$ADMIN_EMAIL`)
-- **Password**: `AdminPassword123!` (or `$ADMIN_PASSWORD`)
+- **Password**: `$ADMIN_PASSWORD`, or the one that was printed at the first start
 - **Role**: `ADMIN`
 
 You can also self-register new accounts with `USER`, `ANALYST`, or `ADMIN` privileges via the `/register` page.
