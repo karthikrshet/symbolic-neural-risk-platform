@@ -1,0 +1,65 @@
+{
+  "question": "Was a reported incident violent, given only when and where it was?",
+  "train": {
+    "rows": 4300,
+    "days": [
+      "2026-09-19",
+      "2026-09-25"
+    ]
+  },
+  "test": {
+    "rows": 667,
+    "days": [
+      "2026-09-26",
+      "2026-09-27"
+    ]
+  },
+  "violent_share_of_test": 0.327,
+  "models": {
+    "Always the average": {
+      "roc_auc": 0.5,
+      "roc_auc_95": [
+        0.5,
+        0.5
+      ],
+      "average_precision": 0.327,
+      "brier": 0.22
+    },
+    "Average of the kind of place": {
+      "roc_auc": 0.679,
+      "roc_auc_95": [
+        0.635,
+        0.721
+      ],
+      "average_precision": 0.457,
+      "brier": 0.204
+    },
+    "Logistic regression": {
+      "roc_auc": 0.673,
+      "roc_auc_95": [
+        0.628,
+        0.717
+      ],
+      "average_precision": 0.47,
+      "brier": 0.203
+    },
+    "Gradient boosting": {
+      "roc_auc": 0.688,
+      "roc_auc_95": [
+        0.645,
+        0.73
+      ],
+      "average_precision": 0.5,
+      "brier": 0.2
+    },
+    "Neural network (64, 32)": {
+      "roc_auc": 0.554,
+      "roc_auc_95": [
+        0.511,
+        0.599
+      ],
+      "average_precision": 0.379,
+      "brier": 0.219
+    }
+  }
+}
